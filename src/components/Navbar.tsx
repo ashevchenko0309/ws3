@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, GraduationCap } from 'lucide-react'
 
 const navLinks = [
   { label: 'Переваги', href: '#freedoms' },
-  { label: 'Процес', href: '#how-it-works' },
+  { label: 'Як це працює', href: '#how-it-works' },
   { label: 'Вчителі', href: '#teachers' },
+  { label: 'Для кого', href: '#for-whom' },
   { label: 'FAQ', href: '#faq' },
 ]
 
@@ -14,65 +15,46 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 50)
+    const handler = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
-  // Magnetic CTA button
-  const btnX = useMotionValue(0)
-  const btnY = useMotionValue(0)
-  const springX = useSpring(btnX, { stiffness: 200, damping: 15 })
-  const springY = useSpring(btnY, { stiffness: 200, damping: 15 })
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const cx = rect.left + rect.width / 2
-    const cy = rect.top + rect.height / 2
-    btnX.set((e.clientX - cx) * 0.25)
-    btnY.set((e.clientY - cy) * 0.25)
-  }
-  const handleMouseLeave = () => { btnX.set(0); btnY.set(0) }
-
   return (
     <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: 'spring' as const, stiffness: 60, damping: 18, delay: 1.2 }}
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-700 ${
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ type: 'spring' as const, stiffness: 100, damping: 20 }}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
         scrolled
-          ? 'bg-zinc-950/60 backdrop-blur-2xl border-b border-white/[0.03]'
+          ? 'bg-zinc-950/80 backdrop-blur-xl border-b border-white/5'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between h-20 md:h-24">
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-rose-500 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
+        <a href="#" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 bg-rose-500 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-[0.95]">
             <GraduationCap className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
-          <span className="text-lg font-bold tracking-tight text-white hidden sm:block">Атмосферна</span>
+          <span className="text-lg font-bold tracking-tight text-white">Атмосферна</span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-10">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-zinc-500 hover:text-white transition-colors duration-500 relative group"
+              className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-300"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-rose-500 transition-all duration-500 group-hover:w-full" />
             </a>
           ))}
-          <motion.a
+          <a
             href="#cta"
-            style={{ x: springX, y: springY }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="bg-rose-500 text-white text-sm font-semibold px-6 py-3 rounded-2xl transition-shadow duration-500 hover:shadow-[0_0_40px_rgba(244,63,94,0.3)] active:scale-[0.97]"
+            className="bg-white/10 backdrop-blur border border-white/10 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 hover:bg-white/20 hover:border-white/20 active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
           >
-            Спробувати
-          </motion.a>
+            Спробувати безкоштовно
+          </a>
         </div>
 
         <button
@@ -89,23 +71,30 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ type: 'spring' as const, stiffness: 150, damping: 22 }}
-            className="lg:hidden bg-zinc-950/95 backdrop-blur-2xl overflow-hidden"
+            transition={{ type: 'spring' as const, stiffness: 200, damping: 25 }}
+            className="lg:hidden bg-zinc-950/95 backdrop-blur-xl border-t border-white/5 overflow-hidden"
           >
-            <div className="px-6 pb-8 pt-4 space-y-2">
+            <div className="px-6 pb-6 pt-4 space-y-1">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  initial={{ opacity: 0, x: -30 }}
+                  initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.07 }}
-                  className="block text-2xl font-bold text-white py-3"
+                  transition={{ delay: i * 0.05 }}
+                  className="block text-base font-medium text-zinc-300 py-3 hover:text-white transition-colors"
                 >
                   {link.label}
                 </motion.a>
               ))}
+              <a
+                href="#cta"
+                onClick={() => setMobileOpen(false)}
+                className="block text-center bg-rose-500 text-white font-semibold px-5 py-3.5 rounded-xl mt-4"
+              >
+                Спробувати безкоштовно
+              </a>
             </div>
           </motion.div>
         )}

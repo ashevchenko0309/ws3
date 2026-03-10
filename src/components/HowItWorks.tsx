@@ -3,82 +3,93 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { Play, BookOpen, CheckCircle, Users } from 'lucide-react'
 
 const steps = [
-  { icon: Play, num: '01', title: 'Відеоуроки', desc: 'Професійні відео по 15-20 хв. Тільки суть.' },
-  { icon: BookOpen, num: '02', title: 'Конспекти', desc: 'Інтерактивні конспекти та 3D-моделі.' },
-  { icon: CheckCircle, num: '03', title: 'Практика', desc: 'Тести з миттєвим зворотнім зв\'язком.' },
-  { icon: Users, num: '04', title: 'Консультації', desc: 'Живі онлайн-сесії з вчителем.' },
+  {
+    icon: Play,
+    num: '01',
+    title: 'Відеоуроки',
+    desc: 'Професійні відеоуроки по 15-20 хвилин. Ніякої води — тільки суть та якісна подача.',
+  },
+  {
+    icon: BookOpen,
+    num: '02',
+    title: 'Інтерактивні конспекти',
+    desc: 'Конспекти та 3D-моделі на зручній платформі. Все наочно, зрозуміло та красиво.',
+  },
+  {
+    icon: CheckCircle,
+    num: '03',
+    title: 'Тести та практика',
+    desc: 'Тести для самоперевірки з миттєвим зворотнім зв\'язком. Практичні завдання з реального життя.',
+  },
+  {
+    icon: Users,
+    num: '04',
+    title: 'Живі консультації',
+    desc: 'Онлайн-консультації з вчителем для складних тем. Особисто або в малих групах.',
+  },
 ]
 
 export default function HowItWorks() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const lineH = useTransform(scrollYProgress, [0.1, 0.9], ['0%', '100%'])
+  const lineHeight = useTransform(scrollYProgress, [0.1, 0.8], ['0%', '100%'])
 
   return (
-    <section ref={ref} id="how-it-works" className="py-40 md:py-56 bg-white relative overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20">
-        {/* Header — pushed far right (DV=10) */}
+    <section ref={ref} id="how-it-works" className="py-28 md:py-36 bg-slate-50 relative overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, x: 60 }}
+          initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ type: 'spring' as const, stiffness: 40, damping: 15 }}
-          className="lg:ml-auto lg:max-w-xl mb-32 md:mb-48"
+          transition={{ type: 'spring' as const, stiffness: 60, damping: 18 }}
+          className="lg:ml-auto lg:max-w-3xl lg:pr-[4vw] mb-20"
         >
-          <p className="text-rose-500 text-xs tracking-[0.3em] uppercase mb-8">Процес</p>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-[-0.05em] leading-[0.85]">
-            Як це працює
+          <p className="text-rose-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">Процес</p>
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-[-0.03em] leading-[0.9] text-zinc-900">
+            Як проходять уроки?
           </h2>
         </motion.div>
 
-        {/* Timeline with animated line */}
+        {/* Steps with animated vertical line */}
         <div className="relative">
-          <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-slate-100">
+          {/* Animated line */}
+          <div className="absolute left-8 md:left-12 top-0 bottom-0 w-[2px] bg-slate-200 hidden md:block">
             <motion.div
-              className="w-full bg-gradient-to-b from-rose-500 via-orange-400 to-rose-500 origin-top"
-              style={{ height: lineH }}
+              className="w-full bg-gradient-to-b from-rose-500 to-orange-400 origin-top"
+              style={{ height: lineHeight }}
             />
           </div>
 
-          <div className="space-y-32 md:space-y-40">
-            {steps.map((step, i) => {
-              const Icon = step.icon
-              const isRight = i % 2 === 1
-              return (
+          <div className="space-y-8">
+            {steps.map((step, i) => (
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ type: 'spring' as const, stiffness: 80, damping: 18, delay: i * 0.1 }}
+                className="relative grid grid-cols-1 md:grid-cols-[100px_1fr] gap-6 items-start"
+              >
+                {/* Number circle */}
+                <div className="relative z-10 flex justify-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white border border-slate-200 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex items-center justify-center">
+                    <step.icon className="w-7 h-7 text-rose-500" strokeWidth={1.5} />
+                  </div>
+                </div>
+
+                {/* Card */}
                 <motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, x: isRight ? 80 : -80 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ type: 'spring' as const, stiffness: 40, damping: 15 }}
-                  className={`relative grid grid-cols-1 md:grid-cols-2 gap-12 items-center ${
-                    isRight ? '' : ''
-                  }`}
+                  whileHover={{ y: -3, transition: { duration: 0.25 } }}
+                  className="bg-white border border-slate-200/80 rounded-2xl p-8 md:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] cursor-default group"
                 >
-                  {/* Dot on timeline */}
-                  <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0">
-                    <div className="w-4 h-4 bg-rose-500 rounded-full border-4 border-white shadow-lg" />
+                  <div className="flex items-baseline gap-4 mb-3">
+                    <span className="text-5xl font-black text-slate-100 tracking-tighter">{step.num}</span>
+                    <h3 className="text-xl font-bold text-zinc-900">{step.title}</h3>
                   </div>
-
-                  {/* Content — alternating sides (DV=10) */}
-                  <div className={`pl-8 md:pl-0 ${isRight ? 'md:col-start-2 md:pl-16' : 'md:pr-16 md:text-right'}`}>
-                    <span className="text-8xl md:text-9xl font-black text-slate-50 tracking-tighter leading-none block mb-4">
-                      {step.num}
-                    </span>
-                    <div className={`flex items-center gap-4 mb-4 ${isRight ? '' : 'md:justify-end'}`}>
-                      <div className="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-rose-500" strokeWidth={1.5} />
-                      </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-zinc-900">{step.title}</h3>
-                    </div>
-                    <p className="text-lg text-zinc-400 leading-relaxed">{step.desc}</p>
-                  </div>
-
-                  {/* Empty cell for alternating layout */}
-                  {!isRight && <div className="hidden md:block" />}
+                  <p className="text-slate-500 leading-relaxed ml-0 md:ml-[72px]">{step.desc}</p>
                 </motion.div>
-              )
-            })}
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

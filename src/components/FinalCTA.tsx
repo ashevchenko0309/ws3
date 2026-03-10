@@ -1,111 +1,76 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
 export default function FinalCTA() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.2])
-  const textY = useTransform(scrollYProgress, [0, 1], ['20%', '-10%'])
-
-  // Magnetic button
-  const btnX = useMotionValue(0)
-  const btnY = useMotionValue(0)
-  const sx = useSpring(btnX, { stiffness: 120, damping: 12 })
-  const sy = useSpring(btnY, { stiffness: 120, damping: 12 })
-
-  const ctaWords = 'Переконайтеся самі. Жодних слів — лише тест-драйв.'.split(' ')
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '15%'])
 
   return (
-    <section ref={ref} id="cta" className="relative min-h-[100dvh] flex items-center overflow-hidden bg-zinc-950">
+    <section ref={ref} id="cta" className="relative min-h-[80vh] flex items-center overflow-hidden">
       {/* Parallax background */}
-      <motion.div className="absolute inset-0" style={{ scale: bgScale }}>
+      <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <img
-          src="https://picsum.photos/seed/atmo-v4-final/1920/1200"
+          src="https://picsum.photos/seed/atmo-cta-final/1920/1080"
           alt=""
-          className="w-full h-full object-cover opacity-15"
+          className="w-full h-full object-cover scale-110"
         />
+        <div className="absolute inset-0 bg-zinc-950/85" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-zinc-950/50" />
 
-      {/* Moving orbs */}
-      <motion.div
-        animate={{ x: [0, 50, 0], y: [0, -30, 0] }}
-        transition={{ repeat: Infinity, duration: 10, ease: 'easeInOut' }}
-        className="absolute top-[20%] left-[20%] w-[500px] h-[500px] rounded-full bg-rose-500/8 blur-[150px] pointer-events-none"
-      />
+      {/* Decorative orbs */}
+      <div className="absolute top-[20%] left-[10%] w-[400px] h-[400px] rounded-full bg-rose-500/8 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[10%] right-[15%] w-[300px] h-[300px] rounded-full bg-orange-500/6 blur-[100px] pointer-events-none" />
 
-      <motion.div
-        style={{ y: textY }}
-        className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 w-full py-28"
-      >
-        <div className="max-w-4xl">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 py-28 w-full">
+        <div className="lg:pl-[8vw] max-w-3xl">
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-rose-400 text-xs tracking-[0.3em] uppercase mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ type: 'spring' as const, stiffness: 80, damping: 18 }}
+            className="text-rose-400 text-sm font-medium tracking-[0.2em] uppercase mb-6"
           >
             Останній крок
           </motion.p>
 
-          <h2 className="text-5xl md:text-7xl lg:text-[8rem] font-black tracking-[-0.05em] leading-[0.85] text-white mb-12">
-            {ctaWords.map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden mr-[0.2em]">
-                <motion.span
-                  className={`inline-block ${word === 'тест-драйв.' ? 'text-gradient' : ''}`}
-                  initial={{ y: '100%' }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    type: 'spring' as const,
-                    stiffness: 40,
-                    damping: 14,
-                    delay: 0.3 + i * 0.05,
-                  }}
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </h2>
-
-          <motion.p
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring' as const, stiffness: 60, damping: 18, delay: 0.8 }}
-            className="text-xl text-zinc-500 leading-relaxed mb-16 max-w-lg lg:pl-[10vw]"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ type: 'spring' as const, stiffness: 60, damping: 18, delay: 0.1 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-black tracking-[-0.03em] leading-[0.9] text-white mb-8"
           >
-            2 тижні вільного доступу. Без зобов'язань.
-          </motion.p>
+            Переконайтеся самі.{' '}
+            <span className="text-gradient">Жодних слів</span> — лише тест-драйв.
+          </motion.h2>
 
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring' as const, stiffness: 60, damping: 18, delay: 1 }}
-            className="lg:pl-[10vw]"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ type: 'spring' as const, stiffness: 80, damping: 18, delay: 0.2 }}
+            className="text-xl text-zinc-400 leading-relaxed mb-12 max-w-lg"
           >
-            <motion.a
-              href="#"
-              style={{ x: sx, y: sy }}
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect()
-                btnX.set((e.clientX - rect.left - rect.width / 2) * 0.35)
-                btnY.set((e.clientY - rect.top - rect.height / 2) * 0.35)
-              }}
-              onMouseLeave={() => { btnX.set(0); btnY.set(0) }}
-              whileTap={{ scale: 0.96 }}
-              className="group inline-flex items-center gap-4 bg-rose-500 text-white font-black px-12 py-6 rounded-2xl text-xl transition-shadow duration-700 hover:shadow-[0_0_80px_rgba(244,63,94,0.5)]"
-            >
-              Тестувати безкоштовно
-              <ArrowRight className="w-6 h-6 transition-transform duration-500 group-hover:translate-x-3" strokeWidth={2} />
-            </motion.a>
-          </motion.div>
+            Отримайте 2 тижні вільного доступу до нашої освітньої платформи. Без зобов'язань, без оплати.
+          </motion.p>
+
+          <motion.a
+            href="#"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ type: 'spring' as const, stiffness: 80, damping: 18, delay: 0.3 }}
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="group inline-flex items-center gap-3 bg-rose-500 text-white font-bold px-10 py-5 rounded-2xl text-lg transition-shadow duration-300 hover:shadow-[0_0_50px_rgba(244,63,94,0.35)]"
+          >
+            Тестувати платформу безкоштовно
+            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
+          </motion.a>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
